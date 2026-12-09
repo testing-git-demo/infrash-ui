@@ -1,0 +1,594 @@
+/* InfraSH Workflow Studio & Node Canvas Architecture
+   Target: Technical, Precise, Calm, Functional, Professional.
+   Zero neon glows, crisp 1px borders, mathematically anchored connections.
+*/
+
+.studio-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Studio Top Toolbar - Precise, Clean Hierarchy */
+.studio-toolbar {
+  height: 42px;
+  background-color: var(--bg-surface-1);
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-3);
+  z-index: 25;
+  flex-shrink: 0;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.workflow-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.workflow-title {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Status Tag - Crisp Rectangular Badge, NO Pill Capsule */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.status-tag.idle {
+  background: var(--state-idle-bg);
+  color: var(--state-idle);
+  border: 1px solid var(--border-default);
+}
+
+.status-tag.running {
+  background: var(--state-running-bg);
+  color: var(--state-running-bright);
+  border: 1px solid var(--state-running-border);
+}
+
+.status-tag.success {
+  background: var(--state-success-bg);
+  color: var(--state-success);
+  border: 1px solid var(--state-success-border);
+}
+
+.status-tag.failed {
+  background: var(--state-failed-bg);
+  color: var(--state-failed);
+  border: 1px solid var(--state-failed-border);
+}
+
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Studio Workspace Body: 3-column split */
+.studio-body {
+  display: flex;
+  flex: 1;
+  height: calc(100% - 42px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 1. Left: Searchable Node Library Panel */
+.node-library-panel {
+  width: 240px;
+  background-color: var(--bg-surface-1);
+  border-right: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.library-header {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-2);
+}
+
+.library-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+}
+
+.library-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  width: 100%;
+  font-family: inherit;
+}
+
+.library-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.library-categories {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.category-group {
+  margin-bottom: 8px;
+}
+
+.category-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-title:hover {
+  color: var(--text-secondary);
+}
+
+.category-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.library-node-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  cursor: grab;
+  transition: background-color 0.1s, border-color 0.1s;
+}
+
+.library-node-item:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.node-badge-cat {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+/* 2. Center: Workflow Canvas */
+.canvas-wrapper {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #0a0c10;
+  cursor: default;
+}
+
+/* The Canvas Surface hosts BOTH SVG and Nodes in ONE unified coordinate space! */
+.canvas-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5000px;
+  height: 5000px;
+  transform-origin: 0 0;
+  /* Functional Engineering Grid (Calm, not decorative orbs or dots) */
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* SVG Connection Layer inside the canvas surface */
+.connections-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.connection-path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.75px;
+  pointer-events: stroke;
+  cursor: pointer;
+  transition: stroke 0.12s, stroke-width 0.12s;
+}
+
+.connection-path:hover {
+  stroke: var(--state-running-bright);
+  stroke-width: 2.5px;
+}
+
+.connection-path.selected {
+  stroke: var(--accent-primary);
+  stroke-width: 2.5px;
+}
+
+.connection-path.success {
+  stroke: #059669;
+}
+
+.connection-path.failure {
+  stroke: #dc2626;
+  stroke-dasharray: 4 4;
+}
+
+.connection-path.always {
+  stroke: #475569;
+}
+
+.connection-path.running {
+  stroke: var(--state-running-bright);
+  stroke-dasharray: 6 4;
+  animation: connection-flow 1s linear infinite;
+}
+
+@keyframes connection-flow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Nodes Layer inside the canvas surface */
+.nodes-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Workflow Node - Consistent, Clean Technical Card */
+.canvas-node {
+  position: absolute;
+  width: 220px;
+  height: 88px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: move;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  transition: border-color 0.1s;
+}
+
+.canvas-node:hover {
+  border-color: var(--border-strong);
+}
+
+.canvas-node.selected {
+  border-color: var(--accent-primary);
+  outline: 1px solid var(--accent-primary);
+}
+
+/* Node States - Functional, Solid, Zero Neon Glow */
+.canvas-node.node-running {
+  border-color: var(--state-running-border);
+}
+
+.canvas-node.node-success {
+  border-color: var(--state-success-border);
+}
+
+.canvas-node.node-failed {
+  border-color: var(--state-failed-border);
+}
+
+/* Node Header */
+.node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background-color: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.node-category-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.node-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--state-idle);
+}
+
+.node-status-dot.running {
+  background-color: var(--state-running-bright);
+}
+
+.node-status-dot.success {
+  background-color: var(--state-success);
+}
+
+.node-status-dot.failed {
+  background-color: var(--state-failed);
+}
+
+/* Node Body */
+.node-body {
+  padding: 7px 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.node-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-subtext {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* Port Dots - Precise Anchors */
+.node-port {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--bg-surface-1);
+  border: 1.75px solid var(--border-strong);
+  border-radius: 50%;
+  cursor: crosshair;
+  z-index: 15;
+  transition: background-color 0.1s, border-color 0.1s;
+}
+
+.node-port:hover {
+  border-color: var(--state-running-bright);
+  background-color: var(--state-running);
+}
+
+.node-port.port-in {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.node-port.port-out {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.node-port.port-failure {
+  bottom: -5px;
+  right: 18px;
+  border-color: #ef4444;
+}
+
+.node-port.port-failure:hover {
+  background-color: #ef4444;
+}
+
+/* Canvas Floating Controls Bar */
+.canvas-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  z-index: 20;
+}
+
+.control-btn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.control-btn:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* 3. Right: Contextual Node Inspector Panel */
+.node-inspector-panel {
+  width: var(--inspector-width);
+  background-color: var(--bg-surface-1);
+  border-left: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.inspector-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inspector-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.inspector-subheading {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.inspector-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-2);
+}
+
+.inspector-tab {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.inspector-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-primary);
+  background-color: var(--bg-surface-1);
+}
+
+.inspector-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inspector-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-hint {
+  font-size: 10.5px;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.field-input, .field-select, .field-textarea {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--border-focus);
+}
+
+.field-textarea {
+  font-family: var(--font-mono);
+  resize: vertical;
+  min-height: 60px;
+}

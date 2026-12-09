@@ -1,0 +1,139 @@
+/* InfraSH Technical Workstation - Refined Design System & Tokens
+   Target: Technical, Precise, Calm, Dense, Functional, Professional.
+   Zero glow, zero pill clutter, zero neon gradients.
+*/
+
+:root {
+  /* Surfaces - Restrained Technical Slate & Carbon */
+  --bg-app: #0b0e14;
+  --bg-surface-1: #11141c;
+  --bg-surface-2: #161a24;
+  --bg-surface-3: #1c222e;
+  --bg-surface-hover: #222938;
+  --bg-surface-active: #283144;
+  
+  /* Borders & Dividers - Crisp 1px Rules */
+  --border-subtle: #1a202c;
+  --border-default: #242c3d;
+  --border-strong: #333e54;
+  --border-focus: #2563eb;
+
+  /* Typography Colors */
+  --text-primary: #e6edf3;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-disabled: #475569;
+  --text-inverse: #0b0e14;
+
+  /* Functional State Colors (Strictly for Status) */
+  --state-idle: #64748b;
+  --state-idle-bg: #1c222e;
+  
+  --state-running: #2563eb;
+  --state-running-border: #3b82f6;
+  --state-running-bg: rgba(37, 99, 235, 0.12);
+  
+  --state-success: #10b981;
+  --state-success-border: #059669;
+  --state-success-bg: rgba(16, 185, 129, 0.12);
+  
+  --state-warning: #f59e0b;
+  --state-warning-border: #d97706;
+  --state-warning-bg: rgba(245, 158, 11, 0.12);
+  
+  --state-failed: #ef4444;
+  --state-failed-border: #dc2626;
+  --state-failed-bg: rgba(239, 68, 68, 0.12);
+
+  /* Functional Node Categories */
+  --cat-git: #ea580c;
+  --cat-docker: #0284c7;
+  --cat-network: #7c3aed;
+  --cat-system: #64748b;
+  --cat-infra: #0891b2;
+  --cat-logic: #ca8a04;
+  --cat-events: #db2777;
+  --cat-notif: #059669;
+  --cat-agent: #4f46e5;
+  --cat-workflow: #0d9488;
+
+  /* Accent & Action */
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-secondary: #333e54;
+
+  /* Typography - Clean Engineering System Stack */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "Fira Code", monospace;
+
+  /* Readability-First Font Sizes (No unreadably tiny text) */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 13.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+
+  /* Spacing Grid (4px multiples) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Component Dimensions */
+  --header-height: 44px;
+  --sidebar-width: 210px;
+  --inspector-width: 320px;
+  --bottom-drawer-height: 230px;
+  --status-bar-height: 26px;
+
+  /* Radii - Clean 3-4px corners, NO giant pills */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Monospace Utilities */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Scrollbars - Functional & Low Contrast */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfraSH - Technical Orchestration Workstation</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Workstation Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <span>INFRASH</span>
+        </div>
+        
+        <div class="header-divider"></div>
+        
+        <!-- Active Project Switcher -->
+        <div class="project-selector" id="header-project-selector" title="Switch active project workspace">
+          <span class="dot"></span>
+          <span id="header-project-name">InfraSH Core</span>
+          <span style="font-size: 10px; color: var(--text-muted);">▼</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <button class="header-nav-btn" data-view="home">Command Center</button>
+        <button class="header-nav-btn" data-view="projects">Projects</button>
+        <button class="header-nav-btn" data-view="workflows">Workflows</button>
+        <button class="header-nav-btn active" data-view="studio">Workflow Studio</button>
+        <button class="header-nav-btn" data-view="scheduler">Scheduler</button>
+        <button class="header-nav-btn" data-view="terminal">Terminal</button>
+      </div>
+
+      <div class="header-right">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-muted); background: var(--bg-surface-2); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--state-success);"></span>
+          <span class="font-mono">ENGINE: READY</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="store.setView('settings')">Settings</button>
+      </div>
+    </header>
+
+    <!-- Main Body Split -->
+    <div class="app-body">
+      
+      <!-- Left Navigation Sidebar -->
+      <aside class="app-sidebar">
+        
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Workspaces</div>
+          <ul class="sidebar-menu">
+            <li class="sidebar-item" data-view="home">
+              <span>⊞</span> Command Center
+            </li>
+            <li class="sidebar-item" data-view="projects">
+              <span>📁</span> Project Manager
+            </li>
+            <li class="sidebar-item" data-view="project-dash">
+              <span>📊</span> Project Dashboard
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Orchestration</div>
+          <ul class="sidebar-menu">
+            <li class="sidebar-item active" data-view="studio">
+              <span>⚡</span> Workflow Studio
+              <span class="item-badge">PRO</span>
+            </li>
+            <li class="sidebar-item" data-view="workflows">
+              <span>⑂</span> Workflows
+            </li>
+            <li class="sidebar-item" data-view="history">
+              <span>⏱</span> Run History
+            </li>
+            <li class="sidebar-item" data-view="scheduler">
+              <span>📅</span> Scheduler
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Ecosystem</div>
+          <ul class="sidebar-menu">
+            <li class="sidebar-item" data-view="plugins">
+              <span>🧩</span> Plugins & Tools
+            </li>
+            <li class="sidebar-item" data-view="contexts">
+              <span>🌐</span> Context Manager
+            </li>
+            <li class="sidebar-item" data-view="environments">
+              <span>🔐</span> Secrets & Envs
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Tools</div>
+          <ul class="sidebar-menu">
+            <li class="sidebar-item" data-view="terminal">
+              <span>>_</span> Integrated Terminal
+            </li>
+            <li class="sidebar-item" data-view="settings">
+              <span>⚙</span> Workstation Settings
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div style="font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+            <span>InfraSH v2.0 Workstation</span>
+            <span class="font-mono">Linux/Win</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Central Viewport -->
+      <main class="app-viewport">
+        
+        <!-- View 1: Home / Command Center -->
+        <div class="view-container" id="view-home"></div>
+
+        <!-- View 2: Project Manager -->
+        <div class="view-container" id="view-projects"></div>
+
+        <!-- View 3: Project Dashboard -->
+        <div class="view-container" id="view-project-dash"></div>
+
+        <!-- View 4: Workflow List -->
+        <div class="view-container" id="view-workflows"></div>
+
+        <!-- View 5: WORKFLOW STUDIO (THE CENTERPIECE) -->
+        <div class="view-container active" id="view-studio">
+          <div class="studio-container">
+            
+            <!-- Studio Toolbar -->
+            <div class="studio-toolbar">
+              <div class="toolbar-left">
+                <div class="workflow-breadcrumb">
+                  <span>Workflows</span>
+                  <span>/</span>
+                  <span class="workflow-title" id="studio-workflow-title">CI/CD Production Deployment</span>
+                </div>
+                <div class="status-tag idle" id="studio-status-tag">
+                  <span>●</span> IDLE
+                </div>
+              </div>
+
+              <div class="toolbar-center">
+                <button class="btn btn-secondary btn-sm" id="studio-autolayout-btn" title="Cleanly align all nodes hierarchically">Auto-Layout</button>
+                <button class="btn btn-secondary btn-sm" id="studio-validate-btn" onclick="alert('Workflow graph validation passed: 0 circular dependencies, all 7 required inputs satisfied.')">Validate Graph</button>
+                <button class="btn btn-secondary btn-sm" id="studio-test-run-btn" title="Simulate a node failure and test rollback branch">Test Failure Run</button>
+                <button class="btn btn-run btn-sm" id="studio-run-btn"><span>▶</span> Run Workflow</button>
+              </div>
+
+              <div class="toolbar-right">
+                <div style="display: flex; align-items: center; gap: 2px; background: var(--bg-surface-2); border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 2px;">
+                  <button class="control-btn" id="btn-zoom-out" title="Zoom Out">-</button>
+                  <span class="font-mono" style="font-size: 11px; padding: 0 6px; color: var(--text-muted);" id="canvas-zoom-level">100%</span>
+                  <button class="control-btn" id="btn-zoom-in" title="Zoom In">+</button>
+                  <button class="control-btn" id="btn-zoom-fit" title="Fit to View">⊡</button>
+                </div>
+                <button class="btn btn-primary btn-sm" id="studio-save-btn">Save Workflow</button>
+              </div>
+            </div>
+
+            <!-- Studio Body: 3-column split -->
+            <div class="studio-body">
+              
+              <!-- 1. Left: Node Library Panel -->
+              <aside class="node-library-panel" id="studio-node-library">
+                <div class="library-header">
+                  <div class="library-search-box">
+                    <span>🔍</span>
+                    <input type="text" class="library-search-input" placeholder="Search 30+ nodes...">
+                  </div>
+                </div>
+                <div class="library-categories"></div>
+              </aside>
+
+              <!-- 2. Center: Infinite Interactive Canvas -->
+              <div class="canvas-wrapper">
+                <div class="canvas-surface">
+                  <svg class="connections-svg"></svg>
+                  <div class="nodes-layer"></div>
+                </div>
+                
+                <div class="canvas-controls">
+                  <span style="font-size: 10px; color: var(--text-muted); padding: 0 6px;">PAN: DRAG BACKGROUND • CONNECT: DRAG PORTS</span>
+                </div>
+              </div>
+
+              <!-- 3. Right: Contextual Node Inspector -->
+              <aside class="node-inspector-panel" id="studio-node-inspector">
+                <div class="inspector-header">
+                  <div class="inspector-title-area">
+                    <div class="inspector-heading">Inspector</div>
+                    <div class="inspector-subheading">Select a node</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" id="inspector-delete-btn" style="display: none;">Delete</button>
+                </div>
+
+                <div class="inspector-tabs">
+                  <button class="inspector-tab active" data-tab="properties">Properties</button>
+                  <button class="inspector-tab" data-tab="data">Data Flow</button>
+                  <button class="inspector-tab" data-tab="policy">Policy</button>
+                </div>
+
+                <div class="inspector-body"></div>
+              </aside>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- View 6: Run History -->
+        <div class="view-container" id="view-history"></div>
+
+        <!-- View 7: Plugins Manager -->
+        <div class="view-container" id="view-plugins"></div>
+
+        <!-- View 8: Context Manager -->
+        <div class="view-container" id="view-contexts"></div>
+
+        <!-- View 9: Scheduler -->
+        <div class="view-container" id="view-scheduler"></div>
+
+        <!-- View 10: Environments & Secrets -->
+        <div class="view-container" id="view-environments"></div>
+
+        <!-- View 11: Integrated Terminal -->
+        <div class="view-container" id="view-terminal">
+          <div class="terminal-container" id="terminal-panel-content">
+            <div class="terminal-output"></div>
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">InfraSH> </span>
+              <input type="text" class="terminal-input" placeholder="Type command (e.g. help, run, projects, clear)..." autofocus>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 12: Settings -->
+        <div class="view-container" id="view-settings"></div>
+
+        <!-- Bottom Execution / Logs Console Drawer -->
+        <div class="bottom-drawer" id="bottom-drawer">
+          <div class="drawer-header">
+            <div class="drawer-tabs">
+              <button class="drawer-tab active" data-drawer-tab="execution">
+                <span>⚡</span> Execution Graph
+              </button>
+              <button class="drawer-tab" data-drawer-tab="logs">
+                <span>📄</span> Streaming Logs
+              </button>
+              <button class="drawer-tab" data-drawer-tab="outputs">
+                <span>📦</span> Outputs
+              </button>
+              <button class="drawer-tab" data-drawer-tab="variables">
+                <span>🧩</span> Context Variables
+              </button>
+            </div>
+            <div class="drawer-controls">
+              <button class="control-btn" id="drawer-toggle-btn" title="Expand/Collapse">▼</button>
+            </div>
+          </div>
+
+          <div class="drawer-body">
+            <div id="drawer-execution-view" style="width: 100%; height: 100%; display: flex;">
+              <div style="padding: 12px; color: var(--text-muted); font-size: var(--text-xs);">
+                Click <strong>"Run Workflow"</strong> in the top toolbar to simulate live step-by-step pipeline execution and observe live node state transitions.
+              </div>
+            </div>
+            
+            <div class="logs-stream" id="drawer-logs-stream" style="display: none; width: 100%;"></div>
+
+            <div id="drawer-outputs-view" style="display: none; width: 100%; padding: 12px; font-family: var(--font-mono); font-size: 11px; color: #94a3b8; overflow-y: auto;">
+              <pre>{
+  "workflow_id": "wf-deploy-prod",
+  "version": "2.4.1",
+  "build_artifact": "registry.infra.internal/org/infra-api:v2.4.1",
+  "digest": "sha256:8f4c21b92049d98a",
+  "k8s_status": "Rollout completed: 8/8 replicas updated",
+  "health_check": {
+    "status": 200,
+    "latency_ms": 42
+  }
+}</pre>
+            </div>
+
+            <div id="drawer-variables-view" style="display: none; width: 100%; padding: 12px; font-family: var(--font-mono); font-size: 11px; color: #94a3b8; overflow-y: auto;">
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <div><span style="color: var(--state-running-bright);">{{project.name}}</span> = "InfraSH Core"</div>
+                <div><span style="color: var(--state-running-bright);">{{project.environment}}</span> = "production"</div>
+                <div><span style="color: var(--state-running-bright);">{{context.active}}</span> = "ROOT"</div>
+                <div><span style="color: var(--state-running-bright);">{{docker.socket}}</span> = "/var/run/docker.sock"</div>
+                <div><span style="color: var(--state-running-bright);">{{git.branch}}</span> = "main"</div>
+                <div><span style="color: var(--state-running-bright);">{{git.commit}}</span> = "8a4f92d"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Status Bar Footer -->
+    <footer class="app-status-bar">
+      <div class="status-left">
+        <div class="status-item">
+          <span class="status-indicator"></span>
+          <span>Core Daemon Online</span>
+        </div>
+        <div class="header-divider"></div>
+        <div class="status-item font-mono" id="status-project-path">
+          /workspaces/infrash-engine
+        </div>
+      </div>
+      <div class="status-right">
+        <div class="status-item font-mono">
+          Context: <strong style="color: var(--text-primary); margin-left: 4px;">ROOT</strong>
+        </div>
+        <div class="header-divider"></div>
+        <div class="status-item font-mono">
+          Memory: 48.2 MB
+        </div>
+        <div class="header-divider"></div>
+        <div class="status-item font-mono">
+          Workers: 4
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Project Switcher Modal -->
+  <div class="modal-backdrop" id="project-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span style="font-weight: 700; font-size: var(--text-sm);">Switch Project Workspace</span>
+        <button class="btn btn-secondary btn-sm modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-project-list"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/execution.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
